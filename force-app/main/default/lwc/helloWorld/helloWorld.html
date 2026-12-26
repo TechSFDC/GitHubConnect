@@ -1,8 +1,29 @@
 <template>
-  <lightning-card title="HelloWorld" icon-name="custom:custom14">
-    <div class="slds-m-around_medium">
-      <p>Hello, {greeting}!</p>
-      <lightning-input label="Name" value={greeting} onchange={changeHandler}></lightning-input>
-    </div>
-  </lightning-card>
+    <lightning-card title="HelloWorld" icon-name="custom:custom14">
+        <div class="slds-m-around_medium">
+            <p>Hello, {greeting}!</p>
+            <p>Phone: {phone}</p>
+            <p>Email: {email}</p>
+
+            <lightning-input
+                label="Name"
+                data-field="greeting"
+                value={greeting}
+                onchange={changeHandler}></lightning-input>
+
+            <lightning-input
+                type="tel"
+                label="Phone"
+                data-field="phone"
+                value={phone}
+                onchange={changeHandler}></lightning-input>
+
+            <lightning-input
+                type="email"
+                label="Email"
+                data-field="email"
+                value={email}
+                onchange={changeHandler}></lightning-input>
+        </div>
+    </lightning-card>
 </template>
