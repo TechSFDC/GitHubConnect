@@ -1,0 +1,50 @@
+<template>
+    <lightning-card title="Target vs achieved" icon-name="standard:opportunity">
+        <lightning-button-icon slot="actions" icon-name="utility:refresh" alternative-text="Refresh"
+            onclick={refresh}></lightning-button-icon>
+            <h1>Hello GIT</h1>
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+            <template lwc:if={errorMessage}>
+                <p class="slds-text-color_error">{errorMessage}</p>
+            </template>
+            <template lwc:if={isEmpty}>
+                <p>No targets cover today. Add a Sales Target to see progress.</p>
+            </template>
+
+            <template lwc:if={mine}>
+                <div class="mine">
+                    <p class="percent">{mine.percent}%</p>
+                    <p>
+                        <lightning-formatted-number value={mine.achieved} format-style="currency"
+                            currency-code={currency}></lightning-formatted-number>
+                        of
+                        <lightning-formatted-number value={mine.target} format-style="currency"
+                            currency-code={currency}></lightning-formatted-number>
+                    </p>
+                    <lightning-progress-bar value={mine.bar} size="large"></lightning-progress-bar>
+                </div>
+            </template>
+
+            <template lwc:if={hasRows}>
+                <h3 class="slds-text-heading_small slds-var-m-top_medium">Team leaderboard</h3>
+                <ol>
+                    <template for:each={rows} for:item="row">
+                        <li key={row.id} class={row.cssClass}>
+                            <span class="rank">{row.rank}</span>
+                            <div class="detail">
+                                <div class="line">
+                                    <span class="slds-truncate">{row.userName}</span>
+                                    <strong>{row.percent}%</strong>
+                                </div>
+                                <lightning-progress-bar value={row.bar}></lightning-progress-bar>
+                            </div>
+                        </li>
+                    </template>
+                </ol>
+            </template>
+        </div>
+    </lightning-card>
+</template>
